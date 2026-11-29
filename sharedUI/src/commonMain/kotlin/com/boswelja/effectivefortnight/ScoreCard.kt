@@ -23,9 +23,9 @@ import androidx.compose.ui.tooling.preview.PreviewLightDark
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.boswelja.effectivefortnight.sharedui.resources.Res
-import com.boswelja.effectivefortnight.sharedui.resources.ic_correct
-import com.boswelja.effectivefortnight.sharedui.resources.ic_incorrect
+import com.boswelja.effectivefortnight.sharedui.generated.resources.Res
+import com.boswelja.effectivefortnight.sharedui.generated.resources.ic_correct
+import com.boswelja.effectivefortnight.sharedui.generated.resources.ic_incorrect
 import org.jetbrains.compose.resources.painterResource
 
 @PreviewLightDark
