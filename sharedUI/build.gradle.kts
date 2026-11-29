@@ -100,5 +100,5 @@ tasks.withType<Detekt>().configureEach {
 }
 
 compose.resources {
-    packageOfResClass = "com.boswelja.effectivefortnight.sharedui.resources"
+    packageOfResClass = "com.boswelja.effectivefortnight.sharedui.generated.resources"
 }
