@@ -25,7 +25,7 @@ class GameStateTest {
         game.presentedOptions.value.let { options ->
             assertNotNull(options)
 
-            val targetTriplet = TRIPLETS.first { it.hiragana.toString() == options.target }
+            val targetTriplet = KANA_TRIPLETS.first { it.hiragana.toString() == options.target }
             game.checkSelection(targetTriplet.romaji)
 
             assertEquals(Score(1u, 0u), game.score.value)
@@ -41,7 +41,7 @@ class GameStateTest {
         game.presentedOptions.value.let { options ->
             assertNotNull(options)
 
-            val targetTriplet = TRIPLETS.first { it.hiragana.toString() == options.target }
+            val targetTriplet = KANA_TRIPLETS.first { it.hiragana.toString() == options.target }
             game.checkSelection((options.options - targetTriplet.romaji).first())
 
             assertEquals(Score(0u, 1u), game.score.value)
@@ -93,7 +93,7 @@ class GameStateTest {
 
         // Scoring the last triplet clears the presented options
         game.startGame()
-        repeat(TRIPLETS.size) {
+        repeat(KANA_TRIPLETS.size) {
             game.checkSelection("")
         }
         assertNull(game.presentedOptions.value)
@@ -114,9 +114,9 @@ class GameStateTest {
                         toKana = toPermutation
                     )
                 )
-                repeat(TRIPLETS.size) {
+                repeat(KANA_TRIPLETS.size) {
                     val options = requireNotNull(game.presentedOptions.value)
-                    val targetTriplet = TRIPLETS.first {
+                    val targetTriplet = KANA_TRIPLETS.first {
                         when (fromPermutation) {
                             TargetKana.Romaji -> it.romaji == options.target
                             TargetKana.Hiragana -> it.hiragana.toString() == options.target
