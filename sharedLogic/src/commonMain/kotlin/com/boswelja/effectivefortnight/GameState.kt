@@ -16,7 +16,7 @@ class GameState {
 
     private val random = Random(Clock.System.now().epochSeconds)
 
-    private var remainingTriplets = TRIPLETS
+    private var remainingTriplets = KANA_TRIPLETS
 
     private val currentTriplet = MutableStateFlow<Triplet?>(null)
     private val _presentedOption = MutableStateFlow<PresentedOptions?>(null)
@@ -43,7 +43,7 @@ class GameState {
         _presentedOption.value = null
         if (newConfig != null) gameConfig = newConfig
         _score.update { Score(0u, 0u) }
-        remainingTriplets = TRIPLETS
+        remainingTriplets = KANA_TRIPLETS
         advanceToNextTriplet()
     }
 
@@ -63,7 +63,7 @@ class GameState {
     }
 
     private fun pickOptionsIncluding(count: Int, include: Triplet): Set<String> {
-        val candidates = TRIPLETS - include
+        val candidates = KANA_TRIPLETS - include
         val result = candidates
             .takeRandom(count - 1)
             .map { it.toTargetKana(gameConfig.toKana) } + include.toTargetKana(gameConfig.toKana)
