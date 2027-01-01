@@ -18,10 +18,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.boswelja.effectivefortnight.sharedui.generated.resources.Res
+import com.boswelja.effectivefortnight.sharedui.generated.resources.compose_multiplatform
 import org.jetbrains.compose.resources.painterResource
-
-import effective_fortnight.sharedui.generated.resources.Res
-import effective_fortnight.sharedui.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
