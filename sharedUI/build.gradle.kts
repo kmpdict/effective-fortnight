@@ -18,15 +18,12 @@ kotlin {
         browser()
         binaries.executable()
     }
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
         binaries.executable()
     }
     android {
        namespace = "com.boswelja.effectivefortnight.sharedUI"
-       compileSdk = libs.versions.android.compileSdk.get().toInt()
-       minSdk = libs.versions.android.minSdk.get().toInt()
        compilerOptions {
            jvmTarget = JvmTarget.JVM_11
        }
