@@ -63,5 +63,6 @@ kover {
 
 detekt {
     parallel = true
+    buildUponDefaultConfig = true
     config.setFrom(File(rootDir, "config/detekt/detekt-lib.yml"))
 }
