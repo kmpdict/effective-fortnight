@@ -37,7 +37,7 @@ jobs:
     - name: Setup Gradle
       uses: gradle/actions/setup-gradle@v6
 
-    - name: Run Detekt on source sets
+    - name: Run Kover to verify coverage
       run: ./gradlew koverVerify
 
   lint:
