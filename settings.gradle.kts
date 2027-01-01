@@ -29,6 +29,21 @@ dependencyResolutionManagement {
 
 plugins {
     id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
+    id("com.android.settings") version "9.5.3"
+}
+
+android {
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 2
+        }
+    }
+    targetSdk {
+        version = release(37)
+    }
+    minSdk {
+        version = release(24)
+    }
 }
 
 include(":androidApp")

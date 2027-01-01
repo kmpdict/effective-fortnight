@@ -23,14 +23,11 @@ kotlin {
     js {
         browser()
     }
-    @OptIn(ExperimentalWasmDsl::class)
     wasmJs {
         browser()
     }
     android {
        namespace = "com.boswelja.effectivefortnight.sharedLogic"
-       compileSdk = libs.versions.android.compileSdk.get().toInt()
-       minSdk = libs.versions.android.minSdk.get().toInt()
        compilerOptions {
            jvmTarget = JvmTarget.JVM_11
        }
@@ -66,5 +63,6 @@ kover {
 
 detekt {
     parallel = true
+    buildUponDefaultConfig = true
     config.setFrom(File(rootDir, "config/detekt/detekt-lib.yml"))
 }
